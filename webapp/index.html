@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TimeClock Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Supabase Client Library -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>TimeClock Pro</h1>
+                <div class="current-time" id="currentTime"></div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <button class="nav-btn active" data-tab="clock">Clock</button>
+            <button class="nav-btn" data-tab="employees">Employees</button>
+            <button class="nav-btn" data-tab="reports">Reports</button>
+            <button class="nav-btn" data-tab="export">Export</button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Clock Tab -->
+            <section id="clock" class="tab-content active">
+                <div class="clock-container">
+                    <div class="employee-selector">
+                        <select id="employeeSelect" class="select">
+                            <option value="">Select Employee</option>
+                        </select>
+                    </div>
+                    
+                    <div class="clock-actions">
+                        <button id="clockInBtn" class="btn btn-primary" onclick="clockIn()">
+                            <span class="btn-icon">⏰</span>
+                            Clock In
+                        </button>
+                        <button id="clockOutBtn" class="btn btn-secondary" onclick="clockOut()">
+                            <span class="btn-icon">🚪</span>
+                            Clock Out
+                        </button>
+                    </div>
+
+                    <div id="status" class="status" style="display: none;"></div>
+                </div>
+
+                <div class="today-activity">
+                    <h3>Today's Activity</h3>
+                    <div id="todayEntries" class="entries-list"></div>
+                </div>
+            </section>
+
+            <!-- Employees Tab -->
+            <section id="employees" class="tab-content">
+                <div class="section-header">
+                    <h3>Manage Employees</h3>
+                    <button class="btn btn-primary" onclick="showAddEmployeeModal()">+ Add Employee</button>
+                </div>
+                
+                <div id="employeesList" class="employees-grid"></div>
+            </section>
+
+            <!-- Reports Tab -->
+            <section id="reports" class="tab-content">
+                <div class="section-header">
+                    <h3>Time Reports</h3>
+                    <div class="filters">
+                        <select id="reportEmployee" class="select">
+                            <option value="">All Employees</option>
+                        </select>
+                        <select id="reportPeriod" class="select" onchange="updateDateInputs()">
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                            <option value="custom">Custom Range</option>
+                        </select>
+                        <div id="customDates" class="date-inputs" style="display: none;">
+                            <input type="date" id="startDate" class="input">
+                            <input type="date" id="endDate" class="input">
+                        </div>
+                        <button class="btn btn-primary" onclick="generateReport()">Generate</button>
+                    </div>
+                </div>
+                
+                <div id="reportResults"></div>
+            </section>
+
+            <!-- Export Tab -->
+            <section id="export" class="tab-content">
+                <div class="section-header">
+                    <h3>Data Export</h3>
+                </div>
+                
+                <div class="export-options">
+                    <button class="btn btn-primary" onclick="exportToJSON()">Export JSON</button>
+                    <button class="btn btn-primary" onclick="exportToCSV()">Export CSV</button>
+                    <button class="btn btn-primary" onclick="generateSQLScript()">Generate SQL</button>
+                </div>
+                
+                <div id="exportResults"></div>
+                
+                <div class="integration-info">
+                    <h4>Database Integration</h4>
+                    <p>Your app is now connected to Supabase! Data is automatically synced in real-time.</p>
+                    <div class="connection-status">
+                        <span id="dbStatus" class="status-indicator">🔄 Connecting...</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Add Employee Modal -->
+    <div id="addEmployeeModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Employee</h3>
+                <button class="close-btn" onclick="closeAddEmployeeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="employeeName">Name</label>
+                    <input type="text" id="employeeName" class="input" placeholder="Employee name">
+                </div>
+                <div class="form-group">
+                    <label for="employeeId">ID</label>
+                    <input type="text" id="employeeId" class="input" placeholder="Employee ID">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeAddEmployeeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="addEmployee()">Add Employee</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
